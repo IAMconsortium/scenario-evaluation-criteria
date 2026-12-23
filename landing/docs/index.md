@@ -40,25 +40,18 @@ import yaml
 
 versions = yaml.safe_load(Path("landing/versions.yaml").read_text())
 
-links = [
-    ("Summary", ":octicons-info-24:", ""),
-    ("Components", ":octicons-three-bars-24:", "components/"),
-    ("Tutorials", ":octicons-code-24:", "tutorials/"),
-]
-
 rows = [
     "| Version | Public review | Source | Zenodo | Note |",
     "|---------|---------------|--------|--------|------|",
 ]
 for v in versions:
-    nav = "<br>".join(
-        f"[{icon} {label}]({v['path']}/{suffix})" for label, icon, suffix in links
-    )
+    # attr_list syntax "{: ... }" avoids a double brace, which Jinja would parse.
+    button = "[" + v["name"] + "](" + v["path"] + "/){: .md-button .md-button--primary style=\"white-space: nowrap; text-align: center;\" }"
     source = f"[{v['source']['label']}]({v['source']['url']})"
     zenodo = v["zenodo"]
     zenodo = f"[{zenodo}](https://doi.org/{zenodo})" if zenodo else "—"
     rows.append(
-        f"| {v['name']}<br>{nav} | {v['review']} | {source} | {zenodo} | {v['note']} |"
+        f"| {button} | {v['review']} | {source} | {zenodo} | {v['note']} |"
     )
 
 print('<div markdown="1" style="text-align: center; font-size: 1.2em;">\n')
